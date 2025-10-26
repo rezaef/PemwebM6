@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Aplikasi</title>
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons (optional) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root { --glass-bg: rgba(255,255,255,.15); --glass-br: 20px; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 10% -10%, #b3e5fc 0%, transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, #e1bee7 0%, transparent 60%),
+                  linear-gradient(135deg,#0f172a 0%, #111827 100%);
+      color: #e5e7eb;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    /* dekorasi blur blob */
+    .blur-blob {
+      position: absolute; filter: blur(70px); opacity: .4; z-index: 0;
+    }
+    .blob-1 { width: 380px; height: 380px; background: #60a5fa; top: -80px; left: -80px; border-radius: 50%; }
+    .blob-2 { width: 420px; height: 420px; background: #a78bfa; bottom: -120px; right: -100px; border-radius: 50%; }
+
+    .card-glass {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 380px);
+      background: var(--glass-bg);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--glass-br);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 15px 60px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .brand-badge {
+      width: 56px; height: 56px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#60a5fa, #a78bfa);
+      color: #fff; font-size: 28px; font-weight: 700;
+      box-shadow: 0 8px 30px rgba(99,102,241,.45);
+    }
+    .form-floating>.form-control, .form-floating>.form-control:focus {
+      background: rgba(17, 24, 39, .35);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #e5e7eb;
+    }
+    .form-floating label { color: #c7d2fe; }
+    .btn-gradient {
+      background: linear-gradient(135deg,#6366f1,#22d3ee);
+      border: none;
+    }
+    .btn-gradient:hover { filter: brightness(1.05); }
+    a.muted { color: #a5b4fc; text-decoration: none; }
+    a.muted:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="blur-blob blob-1"></div>
+  <div class="blur-blob blob-2"></div>
+
+  <main class="card-glass p-4 p-md-5">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <div class="brand-badge">A</div>
+      <div>
+        <h1 class="h4 mb-0">Masuk Aplikasi</h1>
+        <small class="text-secondary">Silakan login untuk melanjutkan</small>
+      </div>
+    </div>
+
+    <form action="login.php" method="POST" novalidate>
+      <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="username" name="username" placeholder="username" required>
+        <label for="username"><i class="bi bi-person"></i> Username</label>
+      </div>
+
+      <div class="form-floating mb-4">
+        <input type="password" class="form-control" id="password" name="password" placeholder="password" required>
+        <label for="password"><i class="bi bi-shield-lock"></i> Password</label>
+      </div>
+
+      <button class="btn btn-gradient w-100 py-2 fw-semibold" type="submit">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <small>Tip: contoh kredensial diset di <code>login.php</code></small><br />
+      <small><a class="muted" href="#" onclick="history.back();return false;">Kembali</a></small>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
